@@ -9,7 +9,7 @@ about making the excuse. Original, human, surprising.
 
 import os
 
-EXCUSE = "Traffic was fine \u2014 I spent twenty minutes in the shower rehearsing this exact apology."
+EXCUSE = "Traffic was fine — I spent twenty minutes in the shower rehearsing this exact apology."
 
 
 def main() -> None:
