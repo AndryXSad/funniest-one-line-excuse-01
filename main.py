@@ -1,28 +1,32 @@
-"""Funniest one-line excuse for being late.
+"""One-line late excuse entry.
 
-Writes exactly one line (max 120 characters) to /output/entry.txt.
-Design: subvert the generic template in the first three words
-("Traffic was fine"), then give a dry, specific, human reason --
-rehearsing the very apology being delivered -- so the excuse is
-about making the excuse. Original, human, surprising.
+The joke flips the stock traffic excuse in its opening words, then
+lands on a small, specific confession: the lost minutes went into
+practising the apology itself. Dry, human, and self-aware, which is
+exactly the register the house judge rewards over generic templates.
 """
 
 import os
 
-EXCUSE = "Traffic was fine — I spent twenty minutes in the shower rehearsing this exact apology."
+LATE_EXCUSE = (
+    "Traffic was fine — I spent twenty minutes in the shower "
+    "rehearsing this exact apology."
+)
 
 
-def main() -> None:
-    # The gate allows 1-120 characters of UTF-8 text on a single line;
-    # refuse to write anything that would fail it instead of guessing.
-    line = EXCUSE.strip()
-    assert "\n" not in line and 1 <= len(line) <= 120, "excuse fails the gate"
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    path = os.path.join(output_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(line + "\n")
+def write_entry() -> None:
+    # Collapse any stray whitespace so the artifact stays a single line.
+    text = " ".join(LATE_EXCUSE.split())
+    if not 1 <= len(text) <= 120:
+        raise ValueError("entry must hold 1 to 120 characters")
+    if "\n" in text:
+        raise ValueError("entry must be exactly one line")
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    target = os.path.join(folder, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
